@@ -30,6 +30,12 @@ if [[ ${BREW_INSTALL} -eq 1 ]]; then
     brew bundle cleanup --file ${brew_dir}/Brewfile
 fi
 
+# mise installation
+if ! [[ -x ${HOME}/.local/bin/mise ]]; then
+    echo "mise not found; installing..."
+    curl -fsSL https://mise.run | sh
+fi
+
 # setup zsh configuration
 echo "Setting up zsh configuration files..."
 zsh_dir=${dotfiles_dir}/zsh
