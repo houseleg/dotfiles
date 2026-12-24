@@ -6,7 +6,10 @@ wezterm.on('window-config-reloaded', function(window)
     local is_new_window = not seen[id]
     seen[id] = true
     wezterm.GLOBAL.seen_windows = seen
-    if is_new_window then
-        window:toggle_fullscreen()
-    end
+    -- if is_new_window then
+    --     -- window:toggle_fullscreen()
+    --     window:gui_window():maximize()
+    -- end
+
+    wezterm.log_info('Window config reloaded for window ID: ' .. id)
 end)

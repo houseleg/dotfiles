@@ -1,3 +1,4 @@
+require 'window.argument-command-palette'
 require 'window.window-config-reloaded'
 
 return {
