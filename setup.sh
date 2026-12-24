@@ -50,3 +50,9 @@ replace_symlink ${dotfiles_dir}/config/starship ${HOME}/.config/starship
 replace_symlink ${dotfiles_dir}/config/git ${HOME}/.config/git
 replace_symlink ${dotfiles_dir}/config/claude ${HOME}/.config/claude
 replace_symlink ${dotfiles_dir}/config/ghostty ${HOME}/.config/ghostty
+
+# Claude Code installation
+if ! [[ -x ${HOME}/.local/bin/claude ]]; then
+    echo "Claude Code not found; installing..."
+    curl -fsSL https://claude.ai/install.sh | bash
+fi
