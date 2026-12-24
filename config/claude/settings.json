@@ -1,15 +1,65 @@
 {
-    "permissions": {
-        "ask": [
-            "Bash(rm:*)"
+  "permissions": {
+    "ask": [
+      "Bash(rm:*)",
+      "Bash(brew install:*)",
+      "Bash(mise use:*)",
+      "Bash(mise install:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.config/claude/hooks/herdr-agent-state.sh\" session",
+            "timeout": 10
+          }
         ]
-    },
-    "extraKnownMarketplaces": {
-        "personal-marketplace": {
-            "source": {
-                "source": "github",
-                "repo": "houseleg/claude-code-marketplace"
-            }
-        }
+      }
+    ]
+  },
+  "extraKnownMarketplaces": {
+    "personal-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "houseleg/claude-code-marketplace"
+      }
     }
+  },
+  "tui": "fullscreen",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    }
+  }
 }
