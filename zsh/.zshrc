@@ -94,7 +94,7 @@ function __load_tools() {
 
     __load_tool_cache \
         --name starship \
-        --generator "starship init zsh" \
+        --generator "starship init zsh | sed \"s|\$(whence -p starship)|starship|g\"" \
         --no-cache ${NO_CACHE_STARSHIP:-0} \
         --cache-ttl-days 1;
 
