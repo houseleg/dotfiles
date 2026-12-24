@@ -1,9 +1,9 @@
-if [[ $(type brew) > /dev/null ]]; then
+if [[ -x /opt/homebrew/bin/brew ]]; then
     eval "$(brew shellenv)"
 fi
 
-if [[ $(type mise) > /dev/null ]]; then
-    eval "$(mise activate zsh --shims)"
+if [[ -x $HOME/.local/bin/mise ]]; then
+    eval "$($HOME/.local/bin/mise activate zsh --shims)"
 fi
 
 export EDITOR="vim"

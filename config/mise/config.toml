@@ -11,7 +11,6 @@ java = "openjdk-25"
 "aqua:docker/cli" = "latest"
 "aqua:lima-vm/lima" = "latest"
 "npm:@openai/codex" = "latest"
-"npm:@anthropic-ai/claude-code" = "latest"
 "vfox:gcloud" = "549.0.1"
 "cargo:eza" = "latest"
 "aqua:sharkdp/bat" = "latest"
@@ -36,6 +35,8 @@ java = "openjdk-25"
 "aqua:Kitware/CMake" = "latest"
 "npm:vercel" = "latest"
 "aqua:BurntSushi/ripgrep" = "latest"
+"github:pranshuparmar/witr" = "latest"
+claude = "2.1.215"
 
 [env]
 _.path = [
