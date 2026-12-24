@@ -42,6 +42,7 @@ replace_symlink ${zsh_dir} ${HOME}/.config/zsh
 echo "Setting up mise configuration file..."
 mise_dir=${dotfiles_dir}/config/mise
 replace_symlink "${mise_dir}/config.toml" "${HOME}/.config/mise/config.toml"
+(cd ${HOME} && ${HOME}/.local/bin/mise install)
 
 echo "Setting up other configuration files..."
 replace_symlink ${dotfiles_dir}/config/sheldon ${HOME}/.config/sheldon
@@ -49,6 +50,7 @@ replace_symlink ${dotfiles_dir}/config/starship ${HOME}/.config/starship
 replace_symlink ${dotfiles_dir}/config/git ${HOME}/.config/git
 replace_symlink ${dotfiles_dir}/config/claude ${HOME}/.config/claude
 replace_symlink ${dotfiles_dir}/config/ghostty ${HOME}/.config/ghostty
+replace_symlink ${dotfiles_dir}/config/nvim ${HOME}/.config/nvim
 
 if ! [[ -x ${HOME}/.local/bin/claude ]]; then
     echo "Claude Code not found; installing..."
