@@ -145,7 +145,6 @@ function __load_completions() {
 
     if [[ ${+NO_CACHE_COMPLETION} -eq 1 ]]; then
         NO_CACHE_COMPINIT=1
-        NO_CACHE_COMPLETION_WEZTERM=1
         NO_CACHE_COMPLETION_SHELDON=1
         NO_CACHE_COMPLETION_STARSHIP=1
         NO_CACHE_COMPLETION_GCLOUD=1
@@ -165,12 +164,6 @@ function __load_completions() {
     else
         compinit -C -d ${compdump_cache}
     fi
-
-    __load_completion_cache \
-        --name wezterm \
-        --generator "wezterm shell-completion --shell zsh" \
-        --no-cache ${NO_CACHE_COMPLETION_WEZTERM:-0} \
-        --cache-ttl-days 1;
 
     __load_completion_cache \
         --name sheldon \

@@ -45,7 +45,6 @@ replace_symlink "${mise_dir}/config.toml" "${HOME}/.config/mise/config.toml"
 
 # setup other configuration files
 echo "Setting up other configuration files..."
-replace_symlink ${dotfiles_dir}/wezterm ${HOME}/.config/wezterm
 replace_symlink ${dotfiles_dir}/config/sheldon ${HOME}/.config/sheldon
 replace_symlink ${dotfiles_dir}/config/starship ${HOME}/.config/starship
 replace_symlink ${dotfiles_dir}/config/git ${HOME}/.config/git
