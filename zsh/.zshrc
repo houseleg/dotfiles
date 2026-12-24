@@ -30,13 +30,7 @@ setopt HIST_VERIFY
 setopt INC_APPEND_HISTORY_TIME
 setopt NO_BEEP
 
-autoload -Uz select-word-style
-select-word-style default
-zstyle ':zle:*' word-style unspecified
-zstyle ':zle:*' word-chars " ÷:@+|."
-
 autoload -Uz compinit
-autoload -U +X bashcompinit && bashcompinit
 
 eval "$(mise activate zsh)"
 eval "$(sheldon source)"
@@ -62,5 +56,4 @@ if [[ -f ${CLOUDSDK_ROOT_DIR}/completion.zsh.inc ]]; then
 fi
 
 alias g='repo=$(ghq root)/$(ghq list | fzf --reverse) && cd $repo'
-alias gc='repo=$(ghq root)/$(ghq list | fzf --reverse) && cursor $repo'
 alias gv='repo=$(ghq root)/$(ghq list | fzf --reverse) && code $repo'

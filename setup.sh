@@ -37,9 +37,7 @@ fi
 echo "Setting up zsh configuration files..."
 zsh_dir=${dotfiles_dir}/zsh
 replace_symlink ${zsh_dir}/.zshenv ${HOME}/.zshenv
-replace_symlink ${zsh_dir}/.zprofile ${HOME}/.zprofile
-replace_symlink ${zsh_dir}/.zshrc ${HOME}/.zshrc
-replace_symlink ${zsh_dir}/.zsh_history ${HOME}/.zsh_history
+replace_symlink ${zsh_dir} ${HOME}/.config/zsh
 
 echo "Setting up mise configuration file..."
 mise_dir=${dotfiles_dir}/config/mise
