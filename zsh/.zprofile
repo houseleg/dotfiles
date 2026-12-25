@@ -6,5 +6,5 @@ if [[ -x $HOME/.local/bin/mise ]]; then
     eval "$($HOME/.local/bin/mise activate zsh --shims)"
 fi
 
-export EDITOR="vim"
+export EDITOR="nvim"
 export MANPAGER="col -bx | bat -p -l man --color=always | less -FXR"
