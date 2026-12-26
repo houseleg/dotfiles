@@ -1,11 +1,11 @@
 [tools]
 python = "3.13"
 node = "24"
-sheldon = "latest"
+sheldon = { version = "latest", os = ["macos"] }
 starship = "latest"
 gh = "latest"
 ghq = "latest"
-gcloud = "549.0.1"
+gcloud = "latest"
 bat = "latest"
 fd = "latest"
 fzf = "latest"
@@ -16,3 +16,5 @@ herdr = "latest"
 neovim = "latest"
 tree-sitter = "latest"
 lazygit = "latest"
+argocd = { version = "latest", os = ["linux"] }
+helm = { version = "latest", os = ["linux"] }
