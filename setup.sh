@@ -7,14 +7,16 @@ function replace_symlink() {
     target_dir=$(dirname $target)
     mkdir -p $target_dir
 
-    if [[ -L $target ]] || [[ -f $target ]]; then
+    if [[ -L $target ]]; then
         unlink $target
+    elif [[ -e $target ]]; then
+        mv $target $target.$(date +%Y%m%d%H%M%S).bak
     fi
 
     ln -sf $source $target
 }
 
-dotfiles_dir=$(realpath .)
+dotfiles_dir=$(dirname $(realpath $0))
 echo "Dotfiles directory: ${dotfiles_dir}"
 
 if ! [[ $(type brew) > /dev/null ]]; then
@@ -26,7 +28,6 @@ if [[ ${BREW_INSTALL} -eq 1 ]]; then
     brew_dir=${dotfiles_dir}/brew
     echo "Installing Homebrew packages from ${brew_dir}/Brewfile"
     brew bundle install --file ${brew_dir}/Brewfile
-    brew bundle cleanup --file ${brew_dir}/Brewfile
 fi
 
 if ! [[ -x ${HOME}/.local/bin/mise ]]; then
