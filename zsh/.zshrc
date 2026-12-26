@@ -32,7 +32,7 @@ setopt NO_BEEP
 
 autoload -Uz compinit
 
-eval "$(mise activate zsh)"
+eval "$($HOME/.local/bin/mise activate zsh)"
 eval "$(sheldon source)"
 eval "$(starship init zsh)"
 eval "$(fzf --zsh)"

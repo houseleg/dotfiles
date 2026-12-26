@@ -1,7 +1,7 @@
 [tools]
 python = "3.13"
 node = "24"
-sheldon = { version = "latest", os = ["macos"] }
+sheldon = "latest"
 starship = "latest"
 gh = "latest"
 ghq = "latest"

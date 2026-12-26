@@ -7,9 +7,9 @@ function is_mac() {
 }
 
 function get_config_names() {
-    echo starship nvim
+    echo sheldon starship nvim
     if is_mac; then
-        echo sheldon git claude ghostty
+        echo git claude ghostty
     fi
 }
 
@@ -39,11 +39,8 @@ function install_tools() {
 }
 
 function link_configs() {
-    if is_mac; then
-        link zsh/.zshenv .zshenv
-        link zsh .config/zsh
-    fi
-
+    link zsh/.zshenv .zshenv
+    link zsh .config/zsh
     link config/mise/config.toml .config/mise/config.toml
     for name in $(get_config_names); do
         link "config/${name}" ".config/${name}"
